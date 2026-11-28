@@ -49,6 +49,13 @@ class Browser
     display_list = []
     cursor_x, cursor_y = HSTEP, VSTEP
     text.each_char do |c|
+      # Start a new line on a newline character
+      if c == "\n"
+        cursor_x = HSTEP
+        cursor_y += VSTEP * 1.5
+        next
+      end
+
       # Add the character and its position to the display list
       display_list.push([cursor_x, cursor_y, c])
       cursor_x += HSTEP
