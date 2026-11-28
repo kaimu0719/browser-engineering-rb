@@ -19,6 +19,11 @@ class Browser
 
     # Bind the Down arrow key to scrolldown
     @window.bind("Down") { scrolldown }
+
+    # Bind the Up arrow key to scrollup
+    @window.bind("Up") { scrollup }
+
+    @window.bind("MouseWheel") { |e| scroll_by(-e.delta * 10) }
   end
 
   def load(url:)
@@ -83,6 +88,16 @@ class Browser
 
   def scrolldown
     @scroll += SCROLL_STEP
+    draw
+  end
+
+  def scrollup
+    @scroll = [@scroll - SCROLL_STEP, 0].max
+    draw
+  end
+
+  def scroll_by(amount)
+    @scroll = [@scroll + amount, 0].max
     draw
   end
 end
