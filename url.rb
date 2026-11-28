@@ -84,7 +84,7 @@ class URL
     raise "content-encoding is not supported" if response_header.key?("content-encoding")
 
     # Read the response body
-    content = socket.read
+    content = socket.read.force_encoding("UTF-8")
 
     # Close the socket
     socket.close
